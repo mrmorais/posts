@@ -16,9 +16,9 @@ url: https://posts.mrmorais.com
 root: /
 permalink: :title/
 permalink_defaults:
-# pretty_urls:
-#   trailing_index: true # Set to false to remove trailing 'index.html' from permalinks
-#   trailing_html: true # Set to false to remove trailing '.html' from permalinks
+pretty_urls:
+  trailing_index: false # remove 'index.html' das URLs de página no sitemap
+  trailing_html: true
 
 # Directory
 source_dir: source
@@ -107,6 +107,26 @@ ignore:
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
 theme: caderno
+
+# RSS (resumo + link, conforme decisão do autor em GFM-95)
+## O tema já declara <link rel="alternate">, então a autodescoberta do
+## plugin fica desligada para não duplicar a tag.
+feed:
+  type: rss2
+  path: rss.xml
+  limit: 0
+  content: false
+  content_limit: 140
+  content_limit_delim: ' '
+  order_by: -date
+  autodiscovery: false
+
+# Sitemap
+sitemap:
+  path: sitemap.xml
+  rel: false
+  tags: false
+  categories: false
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment

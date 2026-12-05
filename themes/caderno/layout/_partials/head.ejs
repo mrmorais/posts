@@ -9,6 +9,12 @@
   <meta name="description" content="<%= caderno_description() %>">
 
   <link rel="canonical" href="<%- caderno_canonical() %>">
+  <% if (page.redirect) { %>
+  <meta http-equiv="refresh" content="0; url=<%- url_for(page.redirect) %>">
+  <meta name="robots" content="noindex">
+  <% } else if (page.not_found) { %>
+  <meta name="robots" content="noindex">
+  <% } %>
   <link rel="icon" href="<%- url_for('/favicon.svg') %>" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="<%= config.title %> — RSS" href="<%- url_for('/rss.xml') %>">
   <link rel="preload" href="<%- url_for('/fonts/source-serif-4-latin.woff2') %>" as="font" type="font/woff2" crossorigin>

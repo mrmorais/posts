@@ -5,26 +5,34 @@ mark: M
 home_title: Maradona Morais — Caderno
 tagline: 'Software, dados e as <em>coisas que construo</em>.'
 intro: 'Escrevo sobre engenharia de software, sistemas e dados — geralmente a partir de algo que tentei entender, montar ou desmontar. Desde 2016.'
-about_url: /about/
+about_url: /sobre/
 rss_url: /rss.xml
-# Decisão pendente do autor (GFM-95, item 2): sem texto de "Agora"
-# confirmado, o bloco não é renderizado. Preencha para exibi-lo.
-now: ''
+# Seção "Agora" (1–2 frases). Derivada do conteúdo já publicado no blog:
+# o estudo de práticas cloud native no home cluster e o foco dos escritos.
+now: 'Estudando práticas de desenvolvimento cloud native usando Kubernetes e service mesh no home cluster. Escrevendo sobre software, dados e as coisas que construo.'
 
-# Três links do aside. A página /laboratorio/ entra na etapa 3; até lá,
-# os itens apontam para conteúdo existente ou para o próprio laboratório.
+# Três links do aside, todos apontando para o /laboratorio/.
 lab_links:
   - title: Knee Osteoarthritis Classifier
     meta: Model zoo · ResNet-18
-    url: /ml/knee-osteoarthritis/
+    url: /laboratorio/#model-zoo
   - title: FinGPT
     meta: Projeto · 2023
-    url: https://fingpt-app-git-main-mrmorais.vercel.app/
+    url: /laboratorio/#projetos
   - title: Home cluster
     meta: k3s · Istio · ArgoCD
-    url: /laboratorio/
+    url: /laboratorio/#home-lab
 
 elsewhere:
+  - label: GitHub
+    url: https://github.com/mrmorais
+  - label: Medium
+    url: https://medium.com/@mrmorais
+  - label: RSS
+    url: /rss.xml
+
+# Contatos aprovados pelo autor para /sobre/ (GFM-95): GitHub, Medium e RSS.
+contact:
   - label: GitHub
     url: https://github.com/mrmorais
   - label: Medium

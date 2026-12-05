@@ -1,9 +1,9 @@
 ---
 title: Sobre
-date: 2017-02-25 13:15:42
+layout: about
+description: Maradona Morais escreve sobre engenharia de software, dados e as coisas que constrói desde 2016.
+sitemap: true
 ---
-
-# Sobre
 
 Olá, eu sou Maradona Morais. Este é o meu blog pessoal.
 

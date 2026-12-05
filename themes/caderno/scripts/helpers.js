@@ -11,14 +11,6 @@ const MONTHS_LONG = [
   'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'
 ];
 
-// home.md e menu.md eram páginas auxiliares do tema book; about.md é
-// mantido em /about/ mas não entra no arquivo nem na lista de escritos.
-const NON_CONTENT_SOURCES = new Set([
-  '_posts/home.md',
-  '_posts/menu.md',
-  '_posts/about.md'
-]);
-
 const ENTITIES = {
   amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
   hellip: '…', mdash: '—', ndash: '–', rsquo: '’', lsquo: '‘',
@@ -54,8 +46,10 @@ function escapeHtml(value) {
   })[char]);
 }
 
+// home.md e menu.md foram removidos de _posts; todas as entradas restantes
+// são textos publicados de verdade.
 function isContentPost(post) {
-  return Boolean(post && post.source && !NON_CONTENT_SOURCES.has(post.source));
+  return Boolean(post && post.source);
 }
 
 function realPosts(site) {
@@ -383,6 +377,10 @@ function ogImage(post) {
 
 function canonicalUrl(page) {
   const base = hexo.config.url.replace(/\/+$/, '');
+  if (page && (page.canonical || page.redirect)) {
+    const target = String(page.canonical || page.redirect);
+    return /^https?:\/\//i.test(target) ? target : `${base}${target.startsWith('/') ? '' : '/'}${target}`;
+  }
   const cleaned = String((page && page.path) || '')
     .replace(/index\.html$/i, '')
     .replace(/^\/+/, '');
@@ -438,7 +436,6 @@ function previousAndNext(ctx, post) {
 
 function jsonLd(ctx) {
   if (!ctx.is_post || !ctx.is_post() || !ctx.page.title) return '';
-  if (NON_CONTENT_SOURCES.has(ctx.page.source)) return '';
   const description = pageDescription(ctx);
   const url = canonicalUrl(ctx.page);
   const image = ogImage(ctx.page);
@@ -466,6 +463,17 @@ function jsonLd(ctx) {
 
 hexo.extend.helper.register('caderno_site', function () {
   return this.site.data.site || {};
+});
+
+hexo.extend.helper.register('caderno_lab', function () {
+  return this.site.data.lab || {};
+});
+
+// Markdown vindo de _data (laboratório) recebe o mesmo tratamento de
+// imagens/vídeos aplicado ao conteúdo dos posts.
+hexo.extend.helper.register('caderno_markdown', function (text) {
+  const rendered = this.markdown(String(text || ''));
+  return transformVideos(transformImages(rendered));
 });
 
 hexo.extend.helper.register('caderno_posts', function (limit) {
@@ -522,9 +530,24 @@ hexo.extend.helper.register('caderno_json_ld', function () {
   return jsonLd(this);
 });
 
-// home.md e menu.md não devem gerar rotas duplicadas no tema novo.
-hexo.extend.filter.register('after_generate', function () {
-  ['home/index.html', 'menu/index.html'].forEach(routePath => {
-    if (hexo.route.get(routePath)) hexo.route.remove(routePath);
-  });
+// Posts antigos sem `description` ganham um resumo em texto limpo. Isso
+// alimenta o RSS (resumo + link) e evita que o feed comece com HTML.
+hexo.extend.filter.register('after_post_render', function (data) {
+  if (!data.description && data.source && data.source.indexOf('_posts/') === 0) {
+    data.description = excerpt(data, 160);
+  }
+});
+
+// 404 na raiz: o GitHub Pages serve /404.html para rotas inexistentes.
+hexo.extend.generator.register('caderno_404', function () {
+  return {
+    path: '404.html',
+    layout: '404',
+    data: {
+      title: 'Página não encontrada',
+      description: 'Esta página não existe. Use os links para voltar ao conteúdo.',
+      not_found: true,
+      path: '404.html'
+    }
+  };
 });

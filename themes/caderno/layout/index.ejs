@@ -8,7 +8,7 @@
     <h1 class="display"><%- data.tagline || config.subtitle %></h1>
     <p class="lede"><%= data.intro || config.description %></p>
     <div class="hero-actions">
-      <a href="<%- url_for(data.about_url || '/about/') %>">Sobre mim <span class="arrow" aria-hidden="true">→</span></a>
+      <a href="<%- url_for(data.about_url || '/sobre/') %>">Sobre mim <span class="arrow" aria-hidden="true">→</span></a>
       <a href="<%- url_for(data.rss_url || '/rss.xml') %>">Assinar via RSS <span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
