@@ -1,0 +1,36 @@
+<header class="site-header">
+  <div class="page site-header__inner">
+    <a class="brand" href="<%- url_for('/') %>">
+      <span class="brand__mark" aria-hidden="true"><%= caderno_site().mark || 'M' %></span>
+      <span class="brand__name"><%= caderno_site().name || config.title %></span>
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <% theme.menu.forEach(function(item) { %>
+      <a href="<%- url_for(item.href) %>"<% if (item.rss) { %> class="nav__rss"<% } %><%- caderno_is_current(item.current) ? ' aria-current="page"' : '' %>><%= item.label %></a>
+      <% }); %>
+    </nav>
+
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-dialog">
+      Menu
+    </button>
+  </div>
+</header>
+
+<dialog class="menu-dialog" id="menu-dialog" aria-label="Menu principal">
+  <div class="menu-dialog__inner page">
+    <div class="menu-dialog__top">
+      <a class="brand" href="<%- url_for('/') %>">
+        <span class="brand__mark" aria-hidden="true"><%= caderno_site().mark || 'M' %></span>
+        <span class="brand__name"><%= caderno_site().name || config.title %></span>
+      </a>
+      <button class="menu-close" type="button" aria-label="Fechar menu">Fechar</button>
+    </div>
+
+    <nav class="menu-dialog__nav" aria-label="Menu principal">
+      <% theme.menu.forEach(function(item) { %>
+      <a href="<%- url_for(item.href) %>"<% if (item.rss) { %> class="nav__rss"<% } %><%- caderno_is_current(item.current) ? ' aria-current="page"' : '' %>><%= item.label %></a>
+      <% }); %>
+    </nav>
+  </div>
+</dialog>

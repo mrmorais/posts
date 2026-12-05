@@ -1,0 +1,7 @@
+<ol class="toc__list">
+  <% items.forEach(function(item) { %>
+  <li class="toc__item toc__item--h<%= item.level %>">
+    <a href="#<%= item.id %>"><%= item.text %></a>
+  </li>
+  <% }); %>
+</ol>

@@ -1,0 +1,50 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+
+  <title><%= caderno_page_title() %></title>
+  <meta name="description" content="<%= caderno_description() %>">
+
+  <link rel="canonical" href="<%- caderno_canonical() %>">
+  <link rel="icon" href="<%- url_for('/favicon.svg') %>" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="<%= config.title %> — RSS" href="<%- url_for('/rss.xml') %>">
+  <link rel="preload" href="<%- url_for('/fonts/source-serif-4-latin.woff2') %>" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="<%- url_for('/fonts/source-serif-4-italic-latin.woff2') %>" as="font" type="font/woff2" crossorigin>
+
+  <% const shareImage = caderno_og_image(); %>
+  <meta property="og:site_name" content="<%= config.title %>">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="<%= is_post() ? 'article' : 'website' %>">
+  <meta property="og:title" content="<%= caderno_page_title() %>">
+  <meta property="og:description" content="<%= caderno_description() %>">
+  <meta property="og:url" content="<%- caderno_canonical() %>">
+  <% if (shareImage) { %>
+  <meta property="og:image" content="<%- shareImage %>">
+  <% } %>
+  <% if (is_post()) { %>
+  <meta property="article:published_time" content="<%- page.date.toISOString() %>">
+  <meta property="article:author" content="<%= config.author %>">
+  <% } %>
+
+  <meta name="twitter:card" content="<%= shareImage ? 'summary_large_image' : 'summary' %>">
+  <meta name="twitter:title" content="<%= caderno_page_title() %>">
+  <meta name="twitter:description" content="<%= caderno_description() %>">
+  <% if (shareImage) { %>
+  <meta name="twitter:image" content="<%- shareImage %>">
+  <% } %>
+
+  <%- css('css/caderno') %>
+  <% if (page.math) { %>
+  <link rel="stylesheet" href="<%- theme.katex.css %>">
+  <% } %>
+
+  <% const structuredData = caderno_json_ld(); %>
+  <% if (structuredData) { %>
+  <script type="application/ld+json"><%- structuredData %></script>
+  <% } %>
+
+  <script>document.documentElement.classList.add('js');</script>
+</head>

@@ -1,0 +1,14 @@
+<ol class="post-list">
+  <% posts.forEach(function(post) { %>
+  <li>
+    <a class="post-row" href="<%- url_for(post.path) %>">
+      <time class="post-row__date" datetime="<%= caderno_date_iso(post.date) %>"><%= caderno_date_short(post.date) %></time>
+      <span class="post-row__body">
+        <span class="post-row__title"><%= post.title || 'Sem título' %></span>
+        <span class="post-row__excerpt"><%= caderno_excerpt(post, 140) %></span>
+      </span>
+      <span class="post-row__time"><%= caderno_reading_time(post) %> min</span>
+    </a>
+  </li>
+  <% }); %>
+</ol>

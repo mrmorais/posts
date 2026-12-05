@@ -1,0 +1,16 @@
+  <% if (prev || next) { %>
+  <nav class="post-nav" aria-label="Outros textos">
+    <% if (prev) { %>
+    <a class="prev" href="<%- url_for(prev.path) %>">
+      <span class="label">Anterior</span>
+      <span class="title"><%= prev.title %></span>
+    </a>
+    <% } %>
+    <% if (next) { %>
+    <a class="next" href="<%- url_for(next.path) %>">
+      <span class="label">Próximo</span>
+      <span class="title"><%= next.title %></span>
+    </a>
+    <% } %>
+  </nav>
+  <% } %>
