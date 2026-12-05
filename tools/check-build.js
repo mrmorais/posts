@@ -2,10 +2,10 @@
 'use strict';
 
 /*
- * Validação de build do tema Caderno (GFM-97 e GFM-98).
+ * Validação de build do tema Caderno (GFM-97 e GFM-98) e do conteúdo dos posts (GFM-99).
  * Não usa dependências externas para manter compatibilidade com Node 16.
  *
- * Uso: node scripts/check-build.js
+ * Uso: node tools/check-build.js
  * Pré-requisito: hexo generate já executado.
  */
 
@@ -48,6 +48,30 @@ function routeFile(route) {
   const cleaned = route.replace(/^\/+/, '');
   const base = cleaned.endsWith('/') ? cleaned : `${cleaned}/`;
   return path.join(PUBLIC, base, 'index.html');
+}
+
+function internalTargetExists(baseRoute, url) {
+  if (!url || url.startsWith('#') || url.startsWith('mailto:') ||
+      url.startsWith('tel:') || url.startsWith('javascript:') ||
+      /^[a-z][a-z0-9+.-]*:/i.test(url) || url.startsWith('//')) {
+    return true;
+  }
+
+  const clean = url.split(/[?#]/)[0];
+  if (!clean) return true;
+
+  const resolved = new URL(clean, `${SITE_URL}${baseRoute}`);
+  if (resolved.origin !== SITE_URL) return true;
+
+  const pathname = decodeURIComponent(resolved.pathname).replace(/^\/+/, '');
+  if (!pathname) return exists(path.join(PUBLIC, 'index.html'));
+
+  const direct = path.join(PUBLIC, pathname);
+  if (exists(direct)) return true;
+  if (clean.endsWith('/') || !path.extname(pathname)) {
+    return exists(path.join(direct, 'index.html'));
+  }
+  return false;
 }
 
 function walk(dir, extension, output) {
@@ -267,6 +291,18 @@ archiveLinks.forEach(route => {
 
   const article = between(html, '<article class="article-body" id="content">', '</article>');
   assert(stripTags(article).length > 200, `${label}: corpo não está vazio`);
+  assert(/class="article-deck"/.test(html), `${label}: description exibida como resumo`);
+  assert(!/<h1\b/i.test(article), `${label}: corpo sem H1 duplicado`);
+  assert(!/<p>\s*\d{1,2} de [a-zçãéêíóôõú]+ de \d{4}\s*<\/p>/i.test(article),
+    `${label}: corpo sem linha de data duplicada`);
+  assert(!/(?:\.\.\/|\.\/)images\//.test(article), `${label}: sem caminhos relativos de imagem`);
+
+  // Links e mídia internos do corpo precisam existir no build.
+  const internalRefs = article.match(/(?:href|src)="([^"]+)"/g) || [];
+  internalRefs.forEach(ref => {
+    const url = ref.replace(/^(?:href|src)="/, '').replace(/"$/, '');
+    assert(internalTargetExists(route, url), `${label}: referência interna existe (${url})`);
+  });
 
   // TOC: cada link interno precisa de um id correspondente.
   const tocBlocks = html.match(/<ol class="toc__list">[\s\S]*?<\/ol>/g) || [];
@@ -295,8 +331,19 @@ archiveLinks.forEach(route => {
   const images = html.match(/<img\b[^>]*>/g) || [];
   images.forEach(image => {
     assert(/\balt=/.test(image), `${label}: imagem com atributo alt`);
+    const src = (image.match(/\bsrc="([^"]+)"/) || [])[1] || '';
+    if (src.startsWith('/')) {
+      assert(/\bwidth="/.test(image) && /\bheight="/.test(image),
+        `${label}: imagem local com width e height (${src})`);
+    }
   });
   assert(!/\bautoplay\b/.test(html), `${label}: nenhum vídeo com autoplay`);
+  const videos = html.match(/<video\b[^>]*>/g) || [];
+  videos.forEach(video => {
+    assert(/\bcontrols\b/.test(video), `${label}: vídeo com controls`);
+    assert(/\bplaysinline\b/.test(video), `${label}: vídeo com playsinline`);
+    assert(/\bwidth="/.test(video) && /\bheight="/.test(video), `${label}: vídeo com dimensões`);
+  });
   const iframes = html.match(/<iframe\b[^>]*>/g) || [];
   iframes.forEach(iframe => {
     assert(/\btitle=/.test(iframe), `${label}: iframe com title`);

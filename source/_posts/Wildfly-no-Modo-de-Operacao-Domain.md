@@ -1,11 +1,10 @@
 ---
 title: Wildfly no Modo de Operação Domain  
 date: 2019-11-09 19:29:00
+description: "Como instalar e configurar o WildFly no modo de operação domain, com domain controller, hosts e server groups."
 tags: 
 ---
 
-# Wildfly no Modo de Operação Domain 
-22 de outubro de 2019
 
 ## Conceitos do Modo Domain
 

@@ -1,11 +1,10 @@
 ---
 title: '[IoT 1] Que haja luz com Johnny-Five, Express e Arduino'
 date: 2016-05-06 22:32:19
+description: "Tutorial de uma aplicação com Node.js, Express e Johnny-Five para acender um LED em uma placa Arduino pela web."
 tags:
 ---
 
-# [IoT 1] Que haja luz com Johnny-Five, Express e Arduino
-06 de maio de 2016
 
 [Ver código no GitHub][git]
 
@@ -107,7 +106,7 @@ Bem, agora temos o cerne de nossa aplicação. Agora precisamos criar uma view. 
 
 [Ver código no GitHub][git]
 
-![](http://i.imgur.com/q5jEcTe.png)
+![Tela do aplicativo web que controla o LED](http://i.imgur.com/q5jEcTe.png)
 
 Para rodar o código é muito simples. No terminal:
 
@@ -115,7 +114,7 @@ Para rodar o código é muito simples. No terminal:
 
 Antes de executar certifique-se de preparar sua placa com um led no pino 13 e ligar em uma porta USB. 
 
-![](http://johnny-five.io/img/breadboard/led-13.png)
+<img src="http://johnny-five.io/img/breadboard/led-13.png" alt="Esquema de ligação de um LED no pino 13 do Arduino" width="795" height="810">
 
 Algo interessante para se fazer é testar isso pelo smartphone conectado à rede. Para isso é necessário liberar a porta 3000 do seu computador na interface de rede:
 

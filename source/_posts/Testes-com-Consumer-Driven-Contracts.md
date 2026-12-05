@@ -1,11 +1,10 @@
 ---
 title: Testes com Consumer-Driven Contracts
 date: 2019-10-22 11:12:12
+description: "Uma introdução a Consumer-Driven Contracts e a como validar contratos entre consumidores e provedores para manter serviços desacoplados."
 tags:
 ---
 
-# Testes com Consumer-Driven Contracts
-22 de outubro de 2019
 
 
 No desenvolvimento de micro-serviços, por exemplo, é importante a existência de uma cultura de princípios guiando o processo de desenvolvimento. Um destes princípios é a **descentralização**: todos os times deve possuir controle e liberdade sobre seus serviços (desde o provisionamento de recursos ao deploy independente). Um ponto importante para garantir descentralização é a coordenação entre serviços, que devem ser o mais desacoplados possível. Um serviço deve responder de forma consistente para que outros serviços possam utilizá-lo apropriadamente, mas em ambientes de constantes modificações esta coordenação entre equipes pode ser falível e demandar testes de integração complexos de e2e (*end-to-end*).
@@ -34,7 +33,7 @@ Esta prática possui benefícios práticos:
 
 Certamente um dos maiores benefícios é o desacoplamento entre as aplicações uma vez que as interfaces são mais bem definidas.
 
-Neste artigo irei definir esta prática nos termos do framework [Pact](pact.io), uma ferramenta de *contract tests*; provavelmente a mais utilizada para este fim. O ecossistema de Pact inclui também o [Pact Broker](https://docs.pact.io/pact_broker), aplicação para compartilhamento de contratos e resultados de verificações.
+Neste artigo irei definir esta prática nos termos do framework [Pact](https://pact.io), uma ferramenta de *contract tests*; provavelmente a mais utilizada para este fim. O ecossistema de Pact inclui também o [Pact Broker](https://docs.pact.io/pact_broker), aplicação para compartilhamento de contratos e resultados de verificações.
 
 Estarei utilizando uma aplicação desenvolvida por mim com base no exemplo do pact-workshop[^repo-pact-workshop] em Javascript, mas Pact possui implementações e guias para diferentes linguagens.
 
@@ -48,7 +47,7 @@ A figura abaixo dá uma visão geral do funcionamento do Pact.
 
 <br/>
 
-![](https://blobscdn.gitbook.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-LC2AYrI9MJa-_aAjE1u%2F-LN88wE6mKsXwlpUIcxu%2F-LN88wz8GOdj0witaWgd%2Fpact-test-and-verify.png?generation=1537751898934036&alt=media)
+<img src="https://blobscdn.gitbook.com/v0/b/gitbook-28427.appspot.com/o/assets%2F-LC2AYrI9MJa-_aAjE1u%2F-LN88wE6mKsXwlpUIcxu%2F-LN88wz8GOdj0witaWgd%2Fpact-test-and-verify.png?generation=1537751898934036&alt=media" alt="Panorama dos componentes sob teste em Pact" width="1600" height="331">
 <center><small>Panorama geral dos componentes sob teste em Pact. Fonte: https://docs.pact.io/getting_started/how_pact_works</small></center><br/>
 
 ## Aplicação demonstrativa
@@ -273,7 +272,7 @@ Executando os testes é possível saber se, em produção, a aplicação entrar�
 
 Grande parte do conteúdo deste artigo se baseia conceitualmente na publicação em vídeo "The Principles of Microservices" de O'Reilly Media apresentado por Sam Newman e no livro "Building Microservices" também do Newman (uma leitura recomendada).
 
-Imagens e conceitos do framework Pact são do [Pact](pact.io).
+Imagens e conceitos do framework Pact são do [Pact](https://pact.io).
 
 [^repo-pact-workshop]: Repositório no Github: [pact-workshop-js](https://github.com/DiUS/pact-workshop-js)
 [^pact-broker]: [Página do Pacto Broker](https://docs.pact.io/pact_broker)

@@ -1,11 +1,10 @@
 ---
 title: ECMAScript 6 e como usar
 date: 2017-03-23 22:15:20
+description: "Uma introdução ao ECMAScript 6, ao Babel e às novas features do JavaScript, com um setup de transcrição via NPM."
 tags: [ES6, Node.JS]
 ---
 
-# ECMAScript 6 e como usar
-23 de março de 2017
 
 No [artigo anterior](/Aplicacao-real-time-com-socket-io-pt-1/) comentei que a aplicação que estamos desenvolvendo depende de um ambiente que deve ser setado para que todos os módulos sejam importados e que os interpretadores entendam o código que estamos passando.
 
@@ -22,7 +21,7 @@ Ai que entra o [Babel](http://babeljs.io/), um conhecido transcripter para ES6, 
 
 Note que quando eu falo navegador eu estou me referindo, na verdade, à qualquer interpretador de código JS. Isso faz com que esta regra (de suporte ao ES6) também seja válida para o Node.JS. Como sabemos (ou não), o Node utiliza a engine de interpretação do Chrome, o V8. Em outras palavras: se o Google Chrome ainda não suporta completamente o ES6, o Node.JS também não o faz.
 
-O ES6 possui diversas novas _features_. Tentarei abordar algumas delea, principalmente as mais utilizadas, mas você pode acessar, [nesse link](http://es6-features.org), uma referência que contém todas as especificações das novas _features_ do ES6, e utilizá-lo como base de consulta.
+O ES6 possui diversas novas _features_. Tentarei abordar algumas delea, principalmente as mais utilizadas, mas você pode acessar, [nesse link](https://es6-features.org/), uma referência que contém todas as especificações das novas _features_ do ES6, e utilizá-lo como base de consulta.
 
 Irei mostrar como fazer a instalação do Babel e otimizar a "transcrição" com NPM, montando um cenário ideal para rodar o nosso projeto [Pig Web Dice](http://goo.gl/8FrA5d). E em seguida veremos algumas novas _features_ do ES6.
 
@@ -143,7 +142,7 @@ Teste executar `npm start`, `npm run build` e `npm run serve` para verificar se 
 Os diretório do projeto, como de costume, está disponível no GitHub e você pode acessar por [este link](https://github.com/mrmorais/tutoriais).
 
 ## Novas _features_ do ES
-As novas funcionalidades que vêm com o ECMAScript 6 você pode ter acesso por [esta referência](es6-features.org/) e também pelo próprio babel [neste link](https://babeljs.io/learn-es2015/). Os exemplos mostrados abaixo, e neste artigo como todo, foram retirados do babeljs.io.
+As novas funcionalidades que vêm com o ECMAScript 6 você pode ter acesso por [esta referência](https://es6-features.org/) e também pelo próprio babel [neste link](https://babeljs.io/learn-es2015/). Os exemplos mostrados abaixo, e neste artigo como todo, foram retirados do babeljs.io.
 
 ### Arrows functions
 O ES6 introduz um novo conceito de funções, as Arrows functios (função seta?), denotada pela expressão `(arg)=>{code}`. Além da sintaxe ser diferente, o Arrow function já vem com o `bind` do `this` apontado para o bloco superior de códigos. Esse tipo de função é mais utilizado como `callback` (se não sabe o que é callback entenda como uma função que é passada como parâmetro de outra função). Veja um exemplo:
