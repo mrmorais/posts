@@ -3,7 +3,7 @@
 **Projeto:** Personal Blog — [posts.mrmorais.com](https://posts.mrmorais.com)
 **Autor da proposta:** Product Designer, squad New Blog Team
 **Data:** 5 de dezembro de 2026
-**Status:** proposta para validação técnica e de conteúdo
+**Status:** proposta para validação técnica e de conteúdo; 6 decisões de design fechadas e 4 pendências do autor (seção 16).
 **Escopo:** direção de experiência, arquitetura de informação, design system e critérios de aceite. **Sem implementação no tema.**
 
 ---
@@ -726,28 +726,73 @@ Antes de implementar, medir:
 
 ---
 
-## 16. Perguntas abertas
+## 16. Matriz de decisões
 
-Para o autor e o squad decidirem antes da implementação:
+As 10 perguntas da versão anterior estão consolidadas abaixo. A matriz separa o que o design pode decidir com segurança do que depende do autor. **Nenhum dado de contato, foto, analytics ou domínio foi inventado.**
 
-1. **Laboratório:** confirmar a criação de `/laboratorio/` e a mudança de model zoo/projetos/home lab para lá.
-2. **Sobre:** o autor quer adicionar foto, email e uma seção “Agora”? Qual contato pode ser público?
-3. **Tags:** queremos introduzir tags curadas? Se sim, qual conjunto mínimo (ex.: dados, arquitetura, frontend, carreira, experimentos)?
-4. **Analytics:** manter GA, trocar por Plausible/Umami ou não medir? Isso afeta as métricas de leitura.
-5. **RSS:** feed completo ou resumo? O blog deve ter um endereço visível de newsletter? (Recomendação: RSS primeiro.)
-6. **Conteúdo em inglês:** o post do Clojure continua com o rótulo “(English)” no título ou ganha um selo de idioma?
-7. **Easter egg:** manter o meteorito? Em qual página e com qual condição?
-8. **Normalização:** aprovar a remoção de H1/data duplicados do corpo com diff por post?
-9. **Domínio canônico:** confirmar `https://posts.mrmorais.com` e corrigir o `url` do `_config.yml`.
-10. **Busca:** aceitar a decisão de não ter busca até o arquivo passar de ~40 posts?
+**Status:** 6 decisões de design fechadas; 4 pendências do autor. O done desta etapa fica condicionado à confirmação do autor nas pendências 2, 4, 6 e 9.
+
+### 16.1 Matriz decisão/recomendação
+
+| # | Tema | Owner | Decisão recomendada | Default seguro | Status |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Laboratório | Design | Criar `/laboratorio/` e mover model zoo, projetos e home lab para lá; a home linka os três principais. | Se a página não entrar na v1, a home mantém uma seção curta “Laboratório” com link, sem reproduzir o model zoo completo. | Fechada (design) |
+| 2 | Sobre: foto, contato e “Agora” | Autor | O autor define foto, email público e texto de “Agora”. | Sem foto, sem email público e “Agora” oculto; manter GitHub, Medium e RSS. | Pendente (autor) |
+| 3 | Tags | Design | Não exibir taxonomia na v1. Aceitar `tags` no frontmatter, mas não renderizar seção vazia nem inventar conjunto. | Sem tags visíveis; navegação por arquivo e RSS. Revisitar quando houver ≥ 3 tags úteis. | Fechada (design) |
+| 4 | Analytics | Autor | O autor escolhe: manter GA, trocar por Plausible/Umami ou não medir. | Nenhum novo script de analytics; se GA permanecer, carregar async e documentar privacidade. | Pendente (autor) |
+| 5 | RSS | Design | Feed de resumo + link, visível no header e no rodapé, com `<link rel="alternate">`; sem newsletter na v1. | Resumo + link; feed completo pode ser habilitado depois por decisão do autor. | Fechada (design) |
+| 6 | Conteúdo em inglês | Autor | O autor decide entre manter “(English)” no título ou usar selo/`lang`. | Preservar o título exatamente como está; nenhuma tradução ou edição de texto. | Pendente (autor) |
+| 7 | Easter egg do meteorito | Design | Manter como opt-in (tecla `m` ou `?meteor=1`), desligado por padrão, sem autoplay, sem CLS e desativado em `prefers-reduced-motion`. | Remover da carga padrão; se o Engineer apontar risco, não entra na v1. | Fechada (design) |
+| 8 | Normalização de H1/data | Design | Remover apenas o `#` e a linha de data que duplicam o frontmatter, com diff por post e revisão do autor; nenhuma frase alterada. | Se houver dúvida em um post, manter o original e registrar a exceção. | Fechada (design, com revisão) |
+| 9 | Domínio canônico | Autor | Confirmar `https://posts.mrmorais.com` e corrigir o `url` do `_config.yml`; canonical, OG e sitemap usam esse domínio. | Nenhuma mudança de canonical/`url` até confirmação; não trocar URLs de posts. | Pendente (autor) |
+| 10 | Busca | Design | Sem busca na v1; arquivo completo + “find” do navegador. Revisitar com > 40 posts ou tags úteis. | Sem campo de busca; não instalar Algolia/lunr agora. | Fechada (design) |
+
+### 16.2 Decisões de design: racional, trade-off e aceite
+
+**1. Laboratório.** Separar projetos do fluxo de leitura. A home tem uma ação principal: abrir um texto. O laboratório preserva o conteúdo e dá contexto aos experimentos. *Trade-off:* um clique a mais para projetos, mitigado pelos três links no aside. *Aceite:* `/laboratorio/` contém model zoo, projetos e home lab; a home não reproduz o conteúdo completo; links antigos continuam funcionando.
+
+**3. Tags.** Com 14 posts e tags vazias, uma taxonomia visível seria ruído e promessa de navegação que não existe. O campo `tags` fica no frontmatter para uso futuro, mas a UI não mostra seção vazia. *Trade-off:* menos descoberta por assunto; o arquivo por ano e o RSS cobrem o volume atual. *Aceite:* nenhuma página de tag na v1; nenhum post exibe “Tags” vazio.
+
+**5. RSS.** RSS é canal de primeira classe para leitor recorrente. Feed de resumo + link respeita a licença e traz o leitor para o site; feed completo pode ser habilitado depois. *Trade-off:* quem lê em agregador precisa de um clique; aceitável para um blog pessoal. *Aceite:* `/rss.xml` responde 200, link no header/footer e `<link rel="alternate">`; sem newsletter.
+
+**7. Easter egg.** Personalidade sem custo de leitura. Opt-in, sem autoplay, sem layout shift, desligado em movimento reduzido. *Trade-off:* menos gente vê o easter egg; a leitura fica previsível. *Aceite:* não roda no carregamento padrão; `prefers-reduced-motion` desliga; o canvas é removido ao terminar; não altera CLS.
+
+**8. Normalização.** Título e data duplicados no corpo são resíduo de template, não conteúdo. A remoção é limitada ao `#` e à linha de data que repetem o frontmatter, com diff por post e revisão do autor. *Trade-off:* toca arquivos de post; mitigado por diff e possibilidade de manter exceções. *Aceite:* 14/14 posts com um único H1; nenhuma frase alterada; diff revisado.
+
+**10. Busca.** Com 14 posts, busca é mais complexidade do que ajuda. O arquivo completo e o “find” do navegador resolvem. Revisitar com > 40 posts ou tags úteis. *Trade-off:* quem procura um termo específico depende do navegador. *Aceite:* nenhum campo de busca na v1; arquivo lista os 14 posts.
+
+### 16.3 Pendências do autor
+
+Estas quatro decisões não podem ser resolvidas pelo design sem inventar dados. O done da etapa fica condicionado à confirmação do autor.
+
+| # | O que precisamos | Por que importa | Se não houver resposta |
+| --- | --- | --- | --- |
+| 2 | Foto (sim/não), email público (qual) e texto de “Agora” (1–3 frases). | A página `/sobre/` pode ir ao ar sem esses dados, mas não podemos publicar contato ou foto sem autorização. | Sem foto, sem email público, “Agora” oculto; manter GitHub, Medium e RSS. |
+| 4 | Manter GA, trocar por Plausible/Umami ou não medir. | Define o baseline das métricas de leitura e o custo de terceiros. | Nenhum novo analytics; GA existente não é expandido. Métricas de leitura ficam “não medidas”. |
+| 6 | Manter “(English)” no título do post de Clojure ou usar selo/`lang`. | Evita alterar o título autoral sem decisão. | Título preservado como está; nenhuma tradução. |
+| 9 | Confirmar `https://posts.mrmorais.com` como domínio canônico. | Canonical, OG, sitemap e `_config.yml` dependem disso; um erro afeta SEO. | Nenhuma mudança de canonical/`url` até confirmação; o site continua como está. |
+
+### 16.4 Critérios de done
+
+- [x] As 10 perguntas foram convertidas em decisões com owner explícito.
+- [x] As 6 decisões de design têm default seguro e critério de aceite.
+- [x] As 4 pendências do autor estão explícitas, sem dados inventados.
+- [ ] O autor confirmou as pendências 2, 4, 6 e 9.
+- [ ] O Blog Engineer validou a viabilidade técnica após as confirmações.
+
+### 16.5 Próximo passo
+
+O autor confirma as pendências 2, 4, 6 e 9. Com isso, a proposta fica fechada e o Blog Engineer valida a viabilidade técnica (seção 11.3). Sem essas confirmações, a implementação pode começar apenas nas partes que não dependem delas — estrutura, home, artigo, arquivo, acessibilidade e performance —, mas o lançamento fica condicionado.
 
 ---
 
 ## 17. Próximo passo
 
-O design está proposto, mas **não foi validado por outra pessoa** — e o Product Designer não aprova o próprio trabalho.
+O design está proposto, mas **não foi validado por outra pessoa** — e o Product Designer não aprova o próprio trabalho. A matriz da seção 16 fecha o que era decisão de design e deixa explícitas quatro pendências que dependem do autor.
 
-**Próximo owner: Blog Engineer.** Objetivo: validar a viabilidade técnica desta direção antes de qualquer implementação — tema novo vs. adaptação do `book`, geração de home/arquivo, TOC e highlight em build time, normalização de conteúdo, orçamento de performance, SEO e riscos. O Engineer deve responder aos pontos da seção 11.3 e apontar ajustes no design que reduzam risco. Depois, o Blog Quality Reviewer valida a experiência contra os critérios de aceite da seção 13.
+**Próximo owner: o autor.** Confirmar as pendências 2 (foto/contato/“Agora”), 4 (analytics), 6 (conteúdo em inglês) e 9 (domínio canônico). Sem essas confirmações, esta etapa não é considerada done; os defaults seguros só valem como fallback, não como decisão tomada.
+
+Depois da confirmação, o **Blog Engineer** valida a viabilidade técnica (seção 11.3): tema novo vs. adaptação do `book`, geração de home/arquivo, TOC e highlight em build time, normalização de conteúdo, orçamento de performance, SEO e riscos. Em seguida, o Blog Quality Reviewer valida a experiência contra os critérios de aceite da seção 13.
 
 **Fora de escopo desta issue:** implementar o tema, alterar textos autorais, publicar em produção.
 
