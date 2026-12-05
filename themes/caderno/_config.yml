@@ -1,0 +1,29 @@
+# Tema Caderno
+# Links da navegação principal. O item atual recebe aria-current="page"
+# automaticamente pelos helpers do tema.
+menu:
+  - label: Escritos
+    href: /
+    current: escritos
+  - label: Arquivo
+    href: /arquivo/
+    current: arquivo
+  - label: Laboratório
+    href: /laboratorio/
+    current: laboratorio
+  - label: Sobre
+    href: /about/
+    current: sobre
+  - label: RSS
+    href: /rss.xml
+    current: rss
+    rss: true
+
+license:
+  label: CC BY-NC 4.0
+  url: https://creativecommons.org/licenses/by-nc/4.0/
+  full: Creative Commons — Atribuição-NãoComercial 4.0 Internacional
+
+# KaTeX é incluído apenas em páginas com `math: true` no frontmatter.
+katex:
+  css: https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css

@@ -1,0 +1,36 @@
+# Textos e links editáveis da home (/). A home é gerada a partir de
+# site.posts; nada de listas manuais de publicações aqui.
+name: Maradona Morais
+mark: M
+home_title: Maradona Morais — Caderno
+tagline: 'Software, dados e as <em>coisas que construo</em>.'
+intro: 'Escrevo sobre engenharia de software, sistemas e dados — geralmente a partir de algo que tentei entender, montar ou desmontar. Desde 2016.'
+about_url: /about/
+rss_url: /rss.xml
+# Decisão pendente do autor (GFM-95, item 2): sem texto de "Agora"
+# confirmado, o bloco não é renderizado. Preencha para exibi-lo.
+now: ''
+
+# Três links do aside. A página /laboratorio/ entra na etapa 3; até lá,
+# os itens apontam para conteúdo existente ou para o próprio laboratório.
+lab_links:
+  - title: Knee Osteoarthritis Classifier
+    meta: Model zoo · ResNet-18
+    url: /ml/knee-osteoarthritis/
+  - title: FinGPT
+    meta: Projeto · 2023
+    url: https://fingpt-app-git-main-mrmorais.vercel.app/
+  - title: Home cluster
+    meta: k3s · Istio · ArgoCD
+    url: /laboratorio/
+
+elsewhere:
+  - label: GitHub
+    url: https://github.com/mrmorais
+  - label: Medium
+    url: https://medium.com/@mrmorais
+  - label: RSS
+    url: /rss.xml
+
+archive_title: Tudo o que já escrevi.
+archive_intro: 'Sem busca, sem filtros: só o arquivo inteiro, em ordem.'

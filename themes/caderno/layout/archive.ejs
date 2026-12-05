@@ -1,0 +1,59 @@
+<%
+  const data = caderno_site();
+  const taxonomy = page.tag || page.category;
+  let posts;
+
+  if (taxonomy && page.posts) {
+    const query = page.posts;
+    posts = typeof query.toArray === 'function' ? query.sort('-date').toArray() : Array.from(query);
+  } else {
+    posts = caderno_posts();
+  }
+
+  const groups = [];
+  const byYear = new Map();
+
+  posts.forEach(function(post) {
+    const year = post.date.year();
+    if (!byYear.has(year)) {
+      const entry = { year: year, posts: [] };
+      byYear.set(year, entry);
+      groups.push(entry);
+    }
+    byYear.get(year).posts.push(post);
+  });
+
+  const oldest = groups.length ? groups[groups.length - 1].year : null;
+  const eyebrow = taxonomy ? (page.tag ? 'Tag' : 'Categoria') : 'Arquivo';
+  const heading = taxonomy ? (page.tag ? '#' + page.tag : page.category) : (data.archive_title || 'Tudo o que já escrevi.');
+%>
+<main id="main">
+  <header class="page archive-head">
+    <p class="eyebrow"><%= eyebrow %></p>
+    <h1 class="archive-title"><%= heading %></h1>
+    <p class="archive-intro">
+      <%= posts.length %> <%= posts.length === 1 ? 'texto publicado' : 'textos publicados' %><% if (oldest) { %> desde <%= oldest %><% } %>.
+      <% if (!taxonomy) { %>
+      <%= data.archive_intro || '' %>
+      Se preferir acompanhar por <a href="<%- url_for('/rss.xml') %>">RSS</a>, o feed está aqui.
+      <% } %>
+    </p>
+  </header>
+
+  <div class="page archive-list">
+    <% groups.forEach(function(group) { %>
+    <section class="year" aria-labelledby="y<%= group.year %>">
+      <h2 class="year__label" id="y<%= group.year %>"><%= group.year %></h2>
+      <ol class="year__posts">
+        <% group.posts.forEach(function(post) { %>
+        <li>
+          <time class="year__date" datetime="<%= caderno_date_iso(post.date) %>"><%= caderno_date_daymonth(post.date) %></time>
+          <a href="<%- url_for(post.path) %>" class="year__title"><%= post.title %></a>
+          <span class="year__time"><%= caderno_reading_time(post) %> min</span>
+        </li>
+        <% }); %>
+      </ol>
+    </section>
+    <% }); %>
+  </div>
+</main>

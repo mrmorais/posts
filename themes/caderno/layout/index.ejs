@@ -1,0 +1,59 @@
+<%
+  const data = caderno_site();
+  const recent = caderno_posts(6);
+%>
+<main id="main">
+  <section class="page hero">
+    <p class="eyebrow"><%= data.name || config.title %> · caderno</p>
+    <h1 class="display"><%- data.tagline || config.subtitle %></h1>
+    <p class="lede"><%= data.intro || config.description %></p>
+    <div class="hero-actions">
+      <a href="<%- url_for(data.about_url || '/about/') %>">Sobre mim <span class="arrow" aria-hidden="true">→</span></a>
+      <a href="<%- url_for(data.rss_url || '/rss.xml') %>">Assinar via RSS <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <div class="page home-grid">
+    <section aria-labelledby="recentes">
+      <div class="section-head">
+        <h2 id="recentes">Escritos recentes</h2>
+        <a href="<%- url_for('/arquivo/') %>">Ver arquivo completo <span aria-hidden="true">→</span></a>
+      </div>
+      <%- partial('_partials/post-list', { posts: recent }) %>
+    </section>
+
+    <aside class="home-aside" aria-label="Contexto e links">
+      <% if (data.now) { %>
+      <div class="aside-block">
+        <h2 class="aside-block__label">Agora</h2>
+        <p class="now"><%- data.now %></p>
+      </div>
+      <% } %>
+
+      <% if (data.lab_links && data.lab_links.length) { %>
+      <div class="aside-block">
+        <h2 class="aside-block__label">No laboratório</h2>
+        <ul class="aside-list">
+          <% data.lab_links.forEach(function(item) { %>
+          <li>
+            <a href="<%- url_for(item.url) %>"><%= item.title %></a>
+            <% if (item.meta) { %><span class="meta"><%= item.meta %></span><% } %>
+          </li>
+          <% }); %>
+        </ul>
+      </div>
+      <% } %>
+
+      <% if (data.elsewhere && data.elsewhere.length) { %>
+      <div class="aside-block">
+        <h2 class="aside-block__label">Em outro lugar</h2>
+        <ul class="aside-list">
+          <% data.elsewhere.forEach(function(item) { %>
+          <li><a href="<%- url_for(item.url) %>"><%= item.label %></a></li>
+          <% }); %>
+        </ul>
+      </div>
+      <% } %>
+    </aside>
+  </div>
+</main>

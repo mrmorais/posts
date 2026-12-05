@@ -1,0 +1,50 @@
+<%
+  const toc = caderno_toc(page);
+  const articleContent = caderno_content(page);
+  const navigation = caderno_prev_next(page);
+  const hasDeck = Boolean(page.description);
+%>
+<main id="main">
+  <header class="page article-head">
+    <p class="eyebrow">Escrito em <time datetime="<%= caderno_date_iso(page.date) %>"><%= caderno_date_short(page.date) %></time></p>
+    <h1 class="article-title"><%= page.title %></h1>
+    <% if (hasDeck) { %>
+    <p class="article-deck"><%= page.description %></p>
+    <% } %>
+    <p class="article-meta">
+      <span><%= caderno_reading_time(page) %> min de leitura</span>
+    </p>
+
+    <% if (toc.length) { %>
+    <details class="toc-mobile">
+      <summary>Neste texto</summary>
+      <%- partial('_partials/toc', { items: toc }) %>
+    </details>
+    <% } %>
+  </header>
+
+  <div class="page article-layout">
+    <article class="article-body" id="content">
+      <%- articleContent %>
+    </article>
+
+    <% if (toc.length) { %>
+    <aside class="toc" aria-label="Índice do texto">
+      <p class="toc__label">Neste texto</p>
+      <%- partial('_partials/toc', { items: toc }) %>
+    </aside>
+    <% } %>
+  </div>
+
+  <div class="page">
+    <div class="article-foot">
+      <p>
+        Este trabalho está licenciado com uma Licença
+        <a href="<%- theme.license.url %>" rel="license noopener"><%= theme.license.full %></a>.
+        Publicado originalmente em
+        <time datetime="<%= caderno_date_iso(page.date) %>"><%= caderno_date_long(page.date) %></time>.
+      </p>
+    </div>
+    <%- partial('_partials/post-nav', { prev: navigation.prev, next: navigation.next }) %>
+  </div>
+</main>

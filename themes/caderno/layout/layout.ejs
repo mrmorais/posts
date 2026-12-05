@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="<%= config.language %>">
+<%- partial('_partials/head') %>
+<body>
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+
+  <%- partial('_partials/header') %>
+
+  <%- body %>
+
+  <%- partial('_partials/footer') %>
+
+  <script src="<%- url_for('/js/caderno.js') %>" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+  <footer class="site-footer">
+    <div class="page site-footer__inner">
+      <p>
+        © <%= new Date().getFullYear() %> <%= caderno_site().name || config.title %>.
+        Textos sob <a href="<%- theme.license.url %>" rel="license noopener"><%= theme.license.label %></a>.
+      </p>
+      <nav aria-label="Rodapé">
+        <a href="<%- url_for('/arquivo/') %>">Arquivo</a>
+        <a href="<%- url_for('/laboratorio/') %>">Laboratório</a>
+        <a href="<%- url_for('/about/') %>">Sobre</a>
+        <a href="<%- url_for('/rss.xml') %>">RSS</a>
+      </nav>
+    </div>
+  </footer>
