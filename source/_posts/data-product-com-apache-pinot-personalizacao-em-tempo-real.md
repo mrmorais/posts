@@ -1,10 +1,10 @@
 ---
 title: 'Data Product com Apache Pinot: Personalização em "tempo real"'
 date: 2023-11-30 23:03:39
+description: "Como usar Apache Pinot para notificar em tempo real os usuários que mais leram páginas de livros na última hora."
 tags: []
 ---
 
-# Data Product com Apache Pinot: Personalização em “tempo real”
 
 > Este artigo foi reescrito por IA para melhorias de escrita e correções ortográficas. O título é uma sugestão de IA com adaptações. A revisão e criação do conteúdo foi feita por humano
 
@@ -13,7 +13,7 @@ Estamos próximos do final do ano e com ele chega o período de um dos maiores *
 Neste artigo, veremos uma técnica simples de personalização que combina conceitos de análise de dados e processamento em tempo real. O produto de dados que estamos desenvolvendo notifica o usuário de que ele é um dos usuários online que mais leu páginas de livros na última hora. Assim como o Spotify o notifica quando você é um dos 0,5% principais fãs de um artista.
 
 <figure>
-  <img src="../images/demo-data-product.png" alt="Fig. 1 - Protótipo visual do conceito" style="width:73%">
+  <img src="/images/demo-data-product.png" alt="Fig. 1 - Protótipo visual do conceito" style="width:73%">
 </figure>
 
 Quais dados nossa aplicação precisa gerar/consumir para obter essa informação? Essa aplicação está posicionada no final de uma pipeline de dados, com o objetivo de servir diretamente aos usuários.
@@ -174,7 +174,7 @@ Consolidando o que temos até aqui:
 - Uma real-time table no Pinot, que utiliza upsert para compartar os registros de um tópico Kafka, e que será utilizada para execução de queries
 
 <figure>
-  <img src="../images/arch-data-product-pinot.png" alt="Fig. 2 - Diagrama de arquitura em alto nível" style="width:75%">
+  <img src="/images/arch-data-product-pinot.png" alt="Fig. 2 - Diagrama de arquitura em alto nível" style="width:75%">
 </figure>
 
 Falta agora descrevermos como se comportará o último componente. A aplicação web que atende o usuário executa queries no Pinot usando um endpoint REST com sintaxe SQL. Mas qual precisamente é a abordagem para identificar se o usuário é o TOP X% leitor? e como transformamos isso em query?
@@ -190,7 +190,7 @@ Para reduzir a complexidade desse problema podemos trabalhar com histogramas. Se
 Isso significa que se Alice leu 11 páginas e Bob leu 13 para nosso propósito os dois estão no mesmo bucket, o do range 10-20.
 
 <figure>
-  <img src="../images/histogram-users-books.png" alt="Fig. 3 - Exemplificação de Histograma" style="width:80%">
+  <img src="/images/histogram-users-books.png" alt="Fig. 3 - Exemplificação de Histograma" style="width:80%">
 </figure>
 
 Dessa forma fica fácil identificar qual o percentil de um usuário, encontramos qual o bucket do usuário, e somamos a quantidade de usuários antes desse bucket. Na prática:

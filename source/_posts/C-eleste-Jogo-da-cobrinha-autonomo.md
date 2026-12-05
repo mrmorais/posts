@@ -1,17 +1,18 @@
 ---
 title: C++eleste - Jogo da cobrinha autônomo
 date: 2017-06-17
+description: "Como adaptei um solucionador de labirintos por backtracking para controlar a cobrinha autônoma do C++eleste, com interface gráfica em SFML."
 tags: []
 ---
 
-# C++eleste - Jogo da cobrinha autônomo
-17 de junho de 2017
 
 Como no artigo [“Aplicação real-time com socket.io“](/Aplicacao-real-time-com-socket-io-pt-1/) (que por sinal é um projeto de estou devendo dar continuidade) foi proposto como atividade de avaliação de habilidades de “Linguagem de Programação I” o projeto “Snake”, que consiste em utilizar uma técnica conhecida como “backtracking” ([leia mais](https://pt.wikipedia.org/wiki/Backtracking)), para resolver um labirinto; mais que isso, adaptar este algoritmo para controlar um jogo da cobrinha.
 
 O vídeo abaixo mostra o jogo em funcionamento. São carregadas várias fases do jogo de um arquivo com um formato padronizado, e a cobrinha tem a missão de, sozinha, encontrar 3 maças em cada fase.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/4H9tBkkyHjg" frameborder="0" allowfullscreen></iframe>
+<div class="embed">
+  <iframe src="https://www.youtube.com/embed/4H9tBkkyHjg" title="Vídeo do jogo C++eleste em funcionamento" frameborder="0" allowfullscreen></iframe>
+</div>
 
 A inteligência que resolve o labirinto foi desenvolvida pelo meu colega Franklin Matheus, foi feita uma abstração entre o conceito "jogo da cobrinha" -> "solução de labirintos", uma vez que o “Snake” é um labirinto com algumas especialidades a mais, como: a cobrinha só pode seguir uma direção, a “saída” do labirinto é a maçã que a cobrinha busca. Com essas abstrações foi fácil utilizar um “maze solver” para resolver o problema do jogo da cobrinha. E isso ficou por minha responsabilidade, adaptar um solução de labirintos para resolver um jogo da cobrinha. Se aprofundando no código dessa belezura fica mais fácil entender essa adaptação, mas o meu ponto aqui não é mostrar o funcionamento interno, mas sim falar sobre o desenvolvimento da interface gráfica que foi minha maior responsabilidade no projeto.
 

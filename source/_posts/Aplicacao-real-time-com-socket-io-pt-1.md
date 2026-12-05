@@ -1,11 +1,10 @@
 ---
 title: Aplicação real-time com socket.io (parte 1)
 date: 2017-03-22 14:53:39
+description: "Como montar com Node.js, Express e socket.io a base de conexões de um jogo multiplayer real-time, o Pig Dice."
 tags: [Pig Web Dice, Node.JS, Socket.io]
 ---
 
-# Aplicação real-time com socket.io (parte 1)
-22 de março de 2017
 
 Neste artigo utilizaremos a biblioteca [socket.io](https://socket.io) para desenvolver uma aplicação multiplayer "real-time". A ideia surgiu quando me foi apresentado um jogo de dados chamado: ["Pig Dice"](https://goo.gl/C5iXdo) como atividade de "Linguagem de Programação I". Mas, enquanto para a matéria eu vou desenvolver a solução em C++, aqui vou criar uma versão web com Node.JS.
 

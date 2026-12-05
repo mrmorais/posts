@@ -1,11 +1,10 @@
 ---
 title: (English) The Lazy World of Clojure
 date: 2019-10-22 12:48:05
+description: "An introduction to Clojure's lazy sequences, how they delay evaluation, and how to use them with examples like Fibonacci."
 tags:
 ---
 
-# (English) The Lazy World of Clojure
-08 de outubro de 2019
 
 In functional programming context laziness means delaying the execution of a code or, putting in other words: you only compute (realize) a code when you need the result.
 

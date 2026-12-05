@@ -1,12 +1,12 @@
 ---
 title: "Assistente Visual: Integrando LLMs e Dispositivos Móveis"
 date: 2024-03-29 15:51:39
+description: "Um assistente visual experimental que combina LLMs e a câmera do celular para entender a cena, decidir uma ação e executá-la."
 tags: []
 ---
 
-<img style="display: none;" src="https://dynamic-og-image-generator.vercel.app/api/generate?title=Assistente+Visual%3A+Integrando+LLMs+e+Dispositivos+M%C3%B3veis&author=Maradona+Morais&websiteUrl=posts.mrmorais.com&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F8071409%3Fv%3D4&theme=matrix"/>
+<img style="display: none;" src="https://dynamic-og-image-generator.vercel.app/api/generate?title=Assistente+Visual%3A+Integrando+LLMs+e+Dispositivos+M%C3%B3veis&author=Maradona+Morais&websiteUrl=posts.mrmorais.com&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F8071409%3Fv%3D4&theme=matrix" alt="" aria-hidden="true"/>
 
-# Assistente Visual: Integrando LLMs e Dispositivos Móveis
 
 Estamos presenciando, junto ao boom das IAs generativas, a corrida do ouro pelas soluções que tomem uma boa fatia desse "novo mercado". Até então, temos várias grandes apostas e alguns poucos winners. Um dos caminhos que me chama a atenção é o que a [Rabbit](https://www.rabbit.tech/) e a [Humane AI](https://humane.com/) estão trilhando, com desenvolvimento de <i>AI-devices</i>, uma combinação de assistente, visão computacional, "agentes" (que nesse caso são modelos LAM, Large Action Model) e interface conversacional.
 
@@ -16,22 +16,22 @@ Minha ideia então foi desenvolver um assistente visual, dentro de um aplicativo
 
 Demonstrações
 
-<div style="display: flex; overflow-x: scroll; gap:40px; padding: 0px 20px; margin: 0px -40px;">
-    <figure style="width: 33.3%;display: flex;flex-direction:column;align-items: center;">
-      <video style="border-radius: 4px;" width="200" heigth="400" controls autoplay muted loop>
-        <source src="../videos/vis_assist_youtube.mp4" type="video/mp4" />
+<div class="media-strip">
+    <figure class="media-strip__item">
+      <video class="media-strip__video" width="200" height="400" controls playsinline preload="metadata">
+        <source src="/videos/vis_assist_youtube.mp4" type="video/mp4" />
       </video>
       <figcaption>Pesquisa vídeo no YouTube</figcaption>
     </figure>
-    <figure style="width: 33.3%;display: flex;flex-direction:column;align-items: center;">
-      <video style="border-radius: 4px;" width="200" heigth="400" controls>
-        <source src="../videos/vis_assist_calendar.mp4" type="video/mp4" />
+    <figure class="media-strip__item">
+      <video class="media-strip__video" width="200" height="400" controls playsinline preload="metadata">
+        <source src="/videos/vis_assist_calendar.mp4" type="video/mp4" />
       </video>
       <figcaption>Adiciona evento ao Google Calendar</figcaption>
     </figure>
-    <figure style="width: 33.3%;display: flex;flex-direction:column;align-items: center;">
-      <video style="border-radius: 4px;" width="200" heigth="400" controls>
-        <source src="../videos/vis_assist_math.mp4" type="video/mp4" />
+    <figure class="media-strip__item">
+      <video class="media-strip__video" width="200" height="400" controls playsinline preload="metadata">
+        <source src="/videos/vis_assist_math.mp4" type="video/mp4" />
       </video>
       <figcaption>Resolve problema de matemática escrito à mão</figcaption>
     </figure>
@@ -41,6 +41,6 @@ Vários modelos multimodais conseguem atender ao primeiro passo como o GPT-4V e 
 
 Por fim, a interface mais natural para esse tipo de agente é a voz, então utilizei o STT e Speech APIs do Google. A organização geral da aplicação ficou assim:
 
-<img src="../images/vis_assist_overall.png" style="width:100%">
+<img src="/images/vis_assist_overall.png" alt="Diagrama da arquitetura do assistente visual com modelos, agente e APIs de voz" style="width:100%">
 
 Acredito que essa solução tem uma viabilidade em aplicativos móveis, já existem em menor escala e pode ser um caminho que a indústria vai explorar com mais força uma vez que essa infusão se tornar mais performática com modelos menores e mais portáteis. Senão em smarthphones, em dispositivos multifuncionais como a Meta já abertamente vem desenvolvendo. O que resta saber é com qual facilidade esses assistentes serão adotados e se tornarão mainstream.

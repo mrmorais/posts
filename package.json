@@ -4,11 +4,14 @@
   "private": true,
   "scripts": {
     "build": "hexo generate",
-    "check": "node tools/check-build.js",
+    "check": "node tools/check-content.js && node tools/check-build.js",
+    "check:content": "node tools/check-content.js",
+    "check:normalized": "node tools/normalize-posts.js --check",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
+    "normalize": "node tools/normalize-posts.js",
     "server": "hexo server",
-    "test": "hexo clean && hexo generate && node tools/check-build.js"
+    "test": "npm run check:normalized && node tools/check-content.js && hexo clean && hexo generate && node tools/check-build.js"
   },
   "hexo": {
     "version": "6.3.0"

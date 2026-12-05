@@ -1,13 +1,12 @@
 ---
 title: Web Scraping com produtos da Submarino.com
 date: 2016-05-17 22:39:09
+description: "Como fiz um pacote NPM de web scraping que extrai os atributos de produtos da Submarino a partir do layout das páginas."
 tags:
 ---
 
-# Web Scraping com produtos da Submarino.com
-17 de maio de 2016
 
-![Logomarca da Submarino](http://1.bp.blogspot.com/-uO60O4C0BTQ/Ue88sjiS3MI/AAAAAAABK2o/baYvdCguuu8/s1600/submarino+logo.jpg)
+<img src="http://1.bp.blogspot.com/-uO60O4C0BTQ/Ue88sjiS3MI/AAAAAAABK2o/baYvdCguuu8/s1600/submarino+logo.jpg" alt="Logomarca da Submarino" width="285" height="169">
 
 Olá! Desenvolvi, hoje, um algoritmo muito simplista que tem como funcionalidade realizar Web Scraping em uma página de qualquer produto da empresa Submarino e retornar os atributos daquele produto como objeto.
 

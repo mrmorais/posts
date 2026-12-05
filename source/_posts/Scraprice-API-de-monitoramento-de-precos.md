@@ -1,11 +1,10 @@
 ---
 title: Scraprice - API de monitoramento de preços
 date: 2016-05-21 22:40:37
+description: "Uma API em Node, Angular e MongoDB que faz scraping de produtos da Submarino e acompanha a variação de preços."
 tags:
 ---
 
-# Scraprice - API de monitoramento de preços
-21 de maio de 2016
 
 Na postagem anterior apresentei um módulo NPM que faz WebScraping com produtos da loja Submarino e "converte" o link do produto em informações do produto. 
 
@@ -17,7 +16,7 @@ Por enquanto a API ainda não está documentada e o código ainda não está no 
 
 A aplicação está hospedada com [Open Shift / Red Hat Cloud][rhc], com 1GB de espaço. E o banco de dados está no [MLab][mlab], 500MB.
 
-![](http://i.imgur.com/UUynpp0.png)
+![Captura de tela do Scraprice com o histórico de preços de um produto](http://i.imgur.com/UUynpp0.png)
 
     
 [subscrap]:<http://mrmorais.github.io/2016/05/17/web-scraping-com-produtos-da-submarino-com.html>

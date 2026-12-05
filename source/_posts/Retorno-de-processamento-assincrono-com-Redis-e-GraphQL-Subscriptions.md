@@ -1,10 +1,10 @@
 ---
 title: Retorno de processamento assíncrono com Redis e GraphQL Subscriptions
 date: 2022-10-15
+description: "Como simular um retorno síncrono em processamentos assíncronos usando Redis, GraphQL Subscriptions e um broker de mensagens."
 tags: []
 ---
 
-# Retorno de processamento assíncrono com Redis e GraphQL Subscriptions
 
 Não é difícil encontrarmos situações aplicáveis para processamentos assíncronos: processamento de pagamento, anti-fraude, validações com sistemas terceiros, etc. Em geral, são serviços que demandam integrações ou pode demorar tempo consideravelmente alto para uma requisição síncrona.
 
@@ -16,11 +16,11 @@ Certamente existem formas diferentes de obter um resultado parecido. Inicialment
 
 Criei um projeto bem simples que lista cada processo e seu status. O processo na verdade é um timer aleatório entre 0 e 10 segundos que finaliza com um status também aleatório “sucesso” ou “falha”.
 
-![](/images/demo-async-proc.gif)
+![Demonstração da lista de processos com status em tempo real](/images/demo-async-proc.gif)
 
 Para esta implementação vamos utilizar a feature de inscrição do GraphQL, o “subscription”, que nada mais é que uma abstração usando Web Socket. Uma sistema de pub/sub, como o Redis, nos permitirá notificar o retorno do processamento de forma desacoplada. Além deles, estou usando o ActiveMQ (que tem a mesma interface do SQS) como mecanismo de fila, que pode até mesmo ser substituído pelo Redis.
 
-![](/images/async-process-comp.png)
+![Diagrama da arquitetura com ActiveMQ, Redis e GraphQL Subscriptions](/images/async-process-comp.png)
 
 É importante termos um identificador do processo (task id) já que o mesmo processo deve passar por diferentes sistemas e etapas. Aqui optei por **Client Generated ID**, um UUID gerado no front-end que passarei a chamar de “task id”.
 

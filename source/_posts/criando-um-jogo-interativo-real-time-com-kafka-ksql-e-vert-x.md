@@ -1,16 +1,16 @@
 ---
 title: Criando um jogo interativo "real-time" com Kafka, kSQL e Vert.x
 date: 2022-12-16
+description: "Como construí um jogo de cliques real-time com Kafka, kSQL e Vert.x, usando verticles para representar cada partida."
 tags: []
 ---
 
-# Criando um jogo interativo "real-time" com Kafka, kSQL e Vert.x
 
 Buscando um contato inicial com kSQL e Vert.x assim como entender otimizações e limitações dessas tecnologias, lembrei de uma demo por Aaron Lee em uma talk "Coding to Be Event-Driven” em que ele usou uma corrida de barcos em um game "click-fast”. Achei uma ótima ideia adaptar as tecnologias e mudar um pouco o contexto (e fazer com carros no lugar de barcos). Nesse sentido, este artigo pretende introduzir sobre kSQL e Vert.x e como foram aplicados no projeto.
 
 Antes, vamos à ideia! O conceito é bem simples. Ao acessar a sessão do game, você é associado a um time (RED ou GREEN) e quando o host der início à partida seu dever — pelo time — é clicar no botão "Clique!” em 20 segundos. Ganha o time com mais cliques.
 
-![](./images/cars-race-demo.png)
+![Demonstração do jogo de corrida de carros por cliques](/images/cars-race-demo.png)
 
 O objetivo prático do game é simples: contar cliques e associar estes cliques a times. Alguns desafios (ou requisitos) inclusos são:
 
@@ -55,7 +55,7 @@ Como a comunicação é dirigida por eventos o Vert.x possui o Event Bus, uma AP
 
 A conexão com o Kafka também foi feita por meio de um verticle contendo dois clients Kafka: um producer e um consumer. O producer para produzir registros de clicks no tópico Kafka e o consumer para consumir atualizações de pontuações.
 
-![](./images/cars-race-diagram.png)
+![Diagrama da arquitetura do jogo com Kafka, kSQL e Vert.x](/images/cars-race-diagram.png)
 
 Quando o usuário clica no botão no front-end:
 
