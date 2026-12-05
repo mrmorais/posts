@@ -2,7 +2,7 @@
 'use strict';
 
 /*
- * Validação de build do tema Caderno (GFM-97).
+ * Validação de build do tema Caderno (GFM-97 e GFM-98).
  * Não usa dependências externas para manter compatibilidade com Node 16.
  *
  * Uso: node scripts/check-build.js
@@ -17,6 +17,7 @@ const PUBLIC = path.join(ROOT, 'public');
 const SITE_URL = 'https://posts.mrmorais.com';
 const EXPECTED_POSTS = 14;
 const HOME_POSTS = 6;
+const LAB_ANCHORS = ['/laboratorio/#model-zoo', '/laboratorio/#projetos', '/laboratorio/#home-lab'];
 
 const errors = [];
 const checks = [];
@@ -96,6 +97,8 @@ if (!fs.existsSync(PUBLIC)) {
 // Arquivos essenciais
 // ---------------------------------------------------------------------------
 ['index.html', 'arquivo/index.html', 'archives/index.html',
+  'laboratorio/index.html', 'sobre/index.html', 'about/index.html', '404.html',
+  'rss.xml', 'sitemap.xml',
   'css/caderno.css', 'js/caderno.js', 'favicon.svg',
   'fonts/source-serif-4-latin.woff2', 'fonts/source-serif-4-italic-latin.woff2',
   'fonts/OFL.txt'].forEach(file => {
@@ -117,8 +120,16 @@ assert(home.indexOf('href="/about/" aria-current="page"') === -1, 'Sobre não ma
 assert(/href="\/" aria-current="page"/.test(home), 'Escritos marcado como atual na home');
 assert(/Software, dados e as/.test(home), 'home usa o tagline de _data/site.yml');
 assert(/Desde 2016/.test(home), 'home usa a introdução de _data/site.yml');
+assert(/Estudando práticas de desenvolvimento cloud native/.test(home), 'home exibe a seção Agora');
 assert(/<h1 class="display">/.test(home), 'home tem um H1 de display');
 assert(/class="[^"]*\bhome-grid\b/.test(home), 'home tem a grade principal');
+assert(!/fine-tuned ResNet 18 model/i.test(home), 'home não reproduz o model zoo completo');
+assert(!/Finalmente montei o meu home cluster/.test(home), 'home não reproduz o home lab completo');
+LAB_ANCHORS.forEach(anchor => {
+  assert(home.indexOf(`href="${anchor}"`) !== -1, `home linka o laboratório em ${anchor}`);
+});
+assert(countMatches(home, /href="\/laboratorio\/#/g) === LAB_ANCHORS.length,
+  `home linka exatamente ${LAB_ANCHORS.length} itens do laboratório`);
 assert(/<title>Maradona Morais — Caderno<\/title>/.test(home), 'home tem title próprio');
 assert(new RegExp(`<link rel="canonical" href="${SITE_URL}/">`).test(home), 'home tem canonical correto');
 assert(/<meta property="og:type" content="website">/.test(home), 'home tem OG website');
@@ -147,6 +158,87 @@ assert(/<meta name="twitter:card"/.test(archive), '/arquivo/ tem Twitter Card');
 
 const compatArchives = read(path.join(PUBLIC, 'archives/index.html'));
 assert(/<h1 class="archive-title">/.test(compatArchives), '/archives/ compatível continua renderizando');
+
+// ---------------------------------------------------------------------------
+// Laboratório
+// ---------------------------------------------------------------------------
+const lab = read(path.join(PUBLIC, 'laboratorio/index.html'));
+assert(/<h1 class="archive-title">Laboratório<\/h1>/.test(lab), '/laboratorio/ tem H1');
+assert(/id="model-zoo"/.test(lab), '/laboratorio/ tem seção de model zoo');
+assert(/id="projetos"/.test(lab), '/laboratorio/ tem seção de projetos');
+assert(/id="home-lab"/.test(lab), '/laboratorio/ tem seção de home lab');
+assert(/Knee Osteoarthritis Classifier/.test(lab), '/laboratorio/ mantém o model zoo');
+assert(/fine-tuned ResNet 18 model/i.test(lab), '/laboratorio/ preserva o texto do model zoo');
+assert(/href="\/ml\/knee-osteoarthritis\/"/.test(lab), '/laboratorio/ linka a demo do modelo');
+assert(/notebook\.html/.test(lab), '/laboratorio/ linka o notebook do modelo');
+assert(/FinGPT/.test(lab), '/laboratorio/ mantém o projeto FinGPT');
+assert(/Home cluster/.test(lab), '/laboratorio/ mantém o home cluster');
+['k3s', 'Istio', 'Kiali', 'Zipkin', 'Prometheus', 'Grafana', 'ArgoCD'].forEach(tech => {
+  assert(lab.indexOf(tech) !== -1, `/laboratorio/ menciona ${tech}`);
+});
+assert(/href="\/laboratorio\/" aria-current="page"/.test(lab), 'Laboratório marcado como atual');
+assert(/<title>Laboratório — Maradona Morais<\/title>/.test(lab), '/laboratorio/ tem title próprio');
+assert(new RegExp(`<link rel="canonical" href="${SITE_URL}/laboratorio/">`).test(lab),
+  '/laboratorio/ tem canonical correto');
+assert(/<meta property="og:type" content="website">/.test(lab), '/laboratorio/ tem OG website');
+assert(/<meta name="twitter:card"/.test(lab), '/laboratorio/ tem Twitter Card');
+
+// ---------------------------------------------------------------------------
+// Sobre e URL antiga /about
+// ---------------------------------------------------------------------------
+const sobre = read(path.join(PUBLIC, 'sobre/index.html'));
+assert(/Olá, eu sou Maradona Morais/.test(sobre), '/sobre/ preserva a abertura da bio');
+assert(/data science/.test(sobre), '/sobre/ preserva os interesses do texto atual');
+assert(/Clojure/.test(sobre), '/sobre/ preserva a menção a Clojure');
+assert(/<h2 id="agora">Agora<\/h2>/.test(sobre), '/sobre/ tem a seção Agora');
+assert(/<h2 id="contato">Contato<\/h2>/.test(sobre), '/sobre/ tem a seção de contato');
+assert(/href="https:\/\/github\.com\/mrmorais"/.test(sobre), '/sobre/ linka o GitHub');
+assert(/href="https:\/\/medium\.com\/@mrmorais"/.test(sobre), '/sobre/ linka o Medium');
+assert(/href="\/rss\.xml"/.test(sobre), '/sobre/ linka o RSS');
+assert(/href="\/sobre\/" aria-current="page"/.test(sobre), 'Sobre marcado como atual');
+assert(/<title>Sobre — Maradona Morais<\/title>/.test(sobre), '/sobre/ tem title próprio');
+assert(new RegExp(`<link rel="canonical" href="${SITE_URL}/sobre/">`).test(sobre),
+  '/sobre/ tem canonical correto');
+
+const legacyAbout = read(path.join(PUBLIC, 'about/index.html'));
+assert(/http-equiv="refresh" content="0; url=\/sobre\/"/.test(legacyAbout),
+  '/about/ redireciona para /sobre/');
+assert(/href="\/sobre\/"/.test(legacyAbout), '/about/ oferece link para /sobre/');
+assert(new RegExp(`<link rel="canonical" href="${SITE_URL}/sobre/">`).test(legacyAbout),
+  '/about/ aponta o canonical para /sobre/');
+assert(/<meta name="robots" content="noindex">/.test(legacyAbout), '/about/ está fora do índice');
+
+// ---------------------------------------------------------------------------
+// 404
+// ---------------------------------------------------------------------------
+const notFound = read(path.join(PUBLIC, '404.html'));
+assert(/Esta página não existe\./.test(notFound), '404 tem a mensagem principal');
+['/', '/arquivo/', '/laboratorio/', '/sobre/', '/rss.xml'].forEach(href => {
+  assert(notFound.indexOf(`href="${href}"`) !== -1, `404 linka ${href}`);
+});
+assert(/<meta name="robots" content="noindex">/.test(notFound), '404 está fora do índice');
+assert(/<title>Página não encontrada — Maradona Morais<\/title>/.test(notFound),
+  '404 tem title próprio');
+assert(/<h1 class="not-found__title">/.test(notFound), '404 tem um H1');
+
+// ---------------------------------------------------------------------------
+// RSS e sitemap
+// ---------------------------------------------------------------------------
+const rss = read(path.join(PUBLIC, 'rss.xml'));
+assert(/<rss version="2\.0"/.test(rss), 'rss.xml é um feed RSS 2.0');
+assert(countMatches(rss, /<item>/g) === EXPECTED_POSTS,
+  `rss.xml tem ${EXPECTED_POSTS} itens`);
+assert(rss.indexOf(`${SITE_URL}/`) !== -1, 'rss.xml usa o domínio canônico');
+assert(!/\/home\/|\/menu\/|\/about\//.test(rss), 'rss.xml não inclui páginas auxiliares');
+assert(!/<description>&lt;/.test(rss), 'rss.xml publica resumos em texto, não HTML');
+
+const sitemap = read(path.join(PUBLIC, 'sitemap.xml'));
+assert(/<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/.test(sitemap),
+  'sitemap.xml tem urlset');
+assert(sitemap.indexOf(`<loc>${SITE_URL}/sobre/</loc>`) !== -1, 'sitemap inclui /sobre/');
+assert(sitemap.indexOf(`<loc>${SITE_URL}/laboratorio/</loc>`) !== -1, 'sitemap inclui /laboratorio/');
+assert(sitemap.indexOf(`<loc>${SITE_URL}/arquivo/</loc>`) !== -1, 'sitemap inclui /arquivo/');
+assert(!/\/about\//.test(sitemap), 'sitemap não inclui a URL antiga /about/');
 
 // ---------------------------------------------------------------------------
 // Posts
@@ -249,6 +341,9 @@ htmlFiles.forEach(file => {
     `${relative}: viewport sem travas de zoom`);
   assert(!/[?&]user-scalable=no/i.test(html), `${relative}: sem user-scalable=no`);
   assert(!/maximum-scale=1/i.test(html), `${relative}: sem maximum-scale=1`);
+  assert(/<link rel="alternate" type="application\/rss\+xml"[^>]+href="\/rss\.xml"/.test(html),
+    `${relative}: feed RSS no <head>`);
+  assert(/<a href="\/rss\.xml">RSS<\/a>/.test(html), `${relative}: RSS no rodapé`);
 });
 
 // ---------------------------------------------------------------------------

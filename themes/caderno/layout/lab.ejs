@@ -1,0 +1,55 @@
+<%
+  const lab = caderno_lab();
+  const title = lab.title || page.title || 'Laboratório';
+  const intro = lab.intro || page.description || '';
+  const sections = [
+    { id: 'model-zoo', label: 'Model zoo', items: lab.model_zoo || [] },
+    { id: 'projetos', label: 'Projetos', items: lab.projects || [] },
+    { id: 'home-lab', label: 'Home lab', items: lab.home_lab || [] }
+  ];
+%>
+<main id="main">
+  <header class="page lab-head">
+    <p class="eyebrow"><%= lab.eyebrow || 'Laboratório' %></p>
+    <h1 class="archive-title"><%= title %></h1>
+    <% if (intro) { %>
+    <p class="archive-intro"><%= intro %></p>
+    <% } %>
+  </header>
+
+  <div class="page lab">
+    <% sections.forEach(function(section) { %>
+      <% if (section.items.length) { %>
+      <section class="lab-section" id="<%= section.id %>" aria-labelledby="<%= section.id %>-title">
+        <h2 class="lab-section__title" id="<%= section.id %>-title"><%= section.label %></h2>
+        <% section.items.forEach(function(item) { %>
+        <article class="lab-item">
+          <% if (item.images && item.images.length) { %>
+          <div class="lab-item__media">
+            <% item.images.forEach(function(image) { %>
+            <img src="<%- url_for(image.src) %>" alt="<%= image.alt || '' %>"<% if (image.width) { %> width="<%= image.width %>"<% } %><% if (image.height) { %> height="<%= image.height %>"<% } %> loading="lazy" decoding="async">
+            <% }); %>
+          </div>
+          <% } %>
+          <div class="lab-item__body">
+            <h3 class="lab-item__title"><%= item.title %></h3>
+            <%- caderno_markdown(item.body) %>
+            <% if (item.links && item.links.length) { %>
+            <ul class="lab-links">
+              <% item.links.forEach(function(link) { %>
+              <li><a href="<%- url_for(link.url) %>"><%= link.label %> <span aria-hidden="true">→</span></a></li>
+              <% }); %>
+            </ul>
+            <% } %>
+          </div>
+        </article>
+        <% }); %>
+      </section>
+      <% } %>
+    <% }); %>
+
+    <% if (lab.updated) { %>
+    <p class="lab-updated"><%= lab.updated %></p>
+    <% } %>
+  </div>
+</main>

@@ -1,0 +1,47 @@
+# Conteúdo de /laboratorio/ — movido de home.md sem alterar o texto.
+# A home apenas linka os três itens; o conteúdo completo vive aqui.
+title: Laboratório
+eyebrow: Laboratório
+intro: O que estou construindo e experimentando.
+updated: 'Mais recentemente atualizado em 29 de março de 2024.'
+
+model_zoo:
+  - title: Knee Osteoarthritis Classifier
+    images:
+      - src: /images/knee-class-grad.png
+        alt: 'Gradientes de classe do modelo de osteoartrite de joelho'
+        width: 425
+        height: 435
+    body: |
+      A fine-tuned ResNet 18 model trained on 3k+ images across 3 classes of osteoarthritis conditions (normal, osteopenia, osteoporosis). The model achieves 72% on the test set. The used [dataset](https://www.kaggle.com/datasets/fuyadhasanbhoyan/knee-osteoarthritis-classification-224224) is from Kaggle datasets.
+    links:
+      - label: '🔗 Demo'
+        url: /ml/knee-osteoarthritis/
+      - label: '📄 Notebook'
+        url: /ml/knee-osteoarthritis/notebook.html
+
+projects:
+  - title: FinGPT
+    images:
+      - src: /images/fingpt-logo.png
+        alt: 'Logo do FinGPT'
+        width: 236
+        height: 52
+    body: |
+      O **FinGPT** é um AI-wrapper do ChatGPT com capacidade de fornecer insights e buscas em arquivos de releases financeiros de empresas brasileiras listadas na bolsa. A segunda versão faz acesso à internet e notícias. A IA foi uma experimentação e foi tirada do ar em meados de agosto de 2023. Você ainda pode ver [o vídeo demonstração na landing page](https://fingpt-app-git-main-mrmorais.vercel.app/) do FinGPT. Tornarei o projeto open-source em breve 🤞
+
+home_lab:
+  - title: Home cluster
+    images:
+      - src: /images/home-cluster-stick.png
+        alt: 'Raspberry Pi 4 com o home cluster'
+        width: 1843
+        height: 1755
+      - src: /images/home-cluster-2.png
+        alt: 'Home cluster montado com dois nós'
+        width: 1300
+        height: 768
+    body: |
+      Finalmente montei o meu home cluster com Raspberry Pi 4 (Model B). O setup possui basicamente: o [k3s](https://docs.k3s.io/), uma versão "light" do Kubernetes, Istio, Kiali, Zipkin, Prometheus, Grafana e ArgoCD. O cluster expõe alguns sistemas na web (de forma segura) graças à Cloudflare.
+
+      A ideia do cluster é estudar práticas de desenvolvimento cloud native usando Kubernetes e service mesh. Além de expor eventualmente alguns projetos futuros.

@@ -1143,6 +1143,200 @@ video {
   color: var(--accent);
 }
 
+/* ---------- Laboratório ---------- */
+
+.lab-head,
+.about-head {
+  max-width: 700px;
+  padding-top: clamp(56px, 9vw, 96px);
+  padding-bottom: 44px;
+}
+
+.lab {
+  max-width: 800px;
+  padding-bottom: var(--space-9);
+}
+
+.lab-section {
+  padding-top: 30px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.lab-section + .lab-section {
+  margin-top: 56px;
+}
+
+.lab-section__title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lab-item {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 36px);
+  align-items: start;
+  padding: 30px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.lab-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.lab-item__media {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.lab-item__media img {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+  border-radius: var(--radius-media);
+}
+
+.lab-item__title {
+  margin: 0 0 10px;
+  font-family: var(--ui);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.lab-item__body {
+  min-width: 0;
+  font-family: var(--serif);
+  font-size: 17.5px;
+  line-height: 1.62;
+}
+
+.lab-item__body p {
+  margin: 0 0 16px;
+}
+
+.lab-item__body a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ui);
+  font-size: 13px;
+}
+
+.lab-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lab-updated {
+  margin: var(--space-6) 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---------- Sobre ---------- */
+
+.about-layout {
+  max-width: var(--reading);
+  padding-bottom: var(--space-9);
+}
+
+.about-body {
+  padding-top: 0;
+}
+
+.about-section {
+  margin-top: var(--space-7);
+}
+
+.contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--ui);
+  font-size: 14px;
+}
+
+.contact-list li {
+  margin: 0;
+  padding: 0;
+}
+
+.contact-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 404 ---------- */
+
+.not-found {
+  max-width: 620px;
+  padding-top: clamp(72px, 12vw, 140px);
+  padding-bottom: var(--space-10);
+}
+
+.not-found__title {
+  margin: 14px 0 0;
+  font-size: clamp(2.2rem, 4.5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.not-found__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-top: var(--space-6);
+  font-size: 14px;
+}
+
+.not-found__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.not-found__links a:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+/* ---------- Alias de URL antiga ---------- */
+
+.alias-page {
+  padding-bottom: var(--space-9);
+}
+
 /* ---------- Rodapé ---------- */
 
 .site-footer {
@@ -1438,6 +1632,15 @@ video {
 
   .year__title {
     font-size: 15.5px;
+  }
+
+  .lab-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .lab-item__media img {
+    max-width: 220px;
   }
 
   .site-footer__inner {
