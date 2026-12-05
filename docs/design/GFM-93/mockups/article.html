@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Product com Apache Pinot — Maradona Morais</title>
+  <meta name="description" content="Uma técnica simples de personalização que combina análise de dados e processamento em tempo real — do evento bruto à notificação.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Ir para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="page site-header__inner">
+      <a class="brand" href="home.html" aria-label="Maradona Morais, página inicial">
+        <span class="brand__mark" aria-hidden="true">M</span>
+        <span class="brand__name">Maradona Morais</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="home.html">Escritos</a>
+        <a href="archive.html">Arquivo</a>
+        <a href="#">Laboratório</a>
+        <a href="#">Sobre</a>
+        <a class="nav__rss" href="#">RSS</a>
+      </nav>
+      <button class="menu-button" type="button" aria-label="Abrir menu">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <header class="page article-head">
+      <p class="eyebrow">Escrito em 30 nov 2023</p>
+      <h1 class="article-title">Data Product com Apache Pinot: Personalização em “tempo real”</h1>
+      <p class="article-deck">Uma técnica simples de personalização que combina análise de dados e processamento em tempo real — do evento bruto à notificação.</p>
+      <p class="article-meta">
+        <span>10 min de leitura</span>
+        <span>Apache Pinot · Kafka</span>
+      </p>
+
+      <details class="toc-mobile">
+        <summary>Neste texto</summary>
+        <ol>
+          <li><a href="#olap">OLAP e OLTP</a></li>
+          <li><a href="#schema">Configurando o Schema</a></li>
+          <li><a href="#realtime">Criando uma Real-time table</a></li>
+          <li><a href="#arquitetura">Arquitetura Resumida</a></li>
+          <li><a href="#conclusao">Conclusão</a></li>
+        </ol>
+      </details>
+    </header>
+
+    <div class="page article-layout">
+      <article class="article-body" id="content">
+        <p>Estamos próximos do final do ano e com ele chega o período de um dos maiores <strong>Data Products</strong> já criados. Estou me referindo ao Spotify Wrapped, um produto sensacional que oferece insights empolgantes sobre as músicas que os usuários consumiram durante o último ano. Esse é apenas um exemplo entre vários de personalização de conteúdo e experiências.</p>
+
+        <p>Neste artigo, veremos uma técnica simples de personalização que combina conceitos de análise de dados e processamento em tempo real. O produto de dados que estamos desenvolvendo notifica o usuário de que ele é um dos usuários online que mais leu páginas de livros na última hora — assim como o Spotify o notifica quando você é um dos 0,5% principais fãs de um artista.</p>
+
+        <blockquote>Este artigo foi reescrito por IA para melhorias de escrita e correções ortográficas. O título é uma sugestão de IA com adaptações. A revisão e criação do conteúdo foi feita por humano.</blockquote>
+
+        <figure class="figure">
+          <img src="../../../../source/images/demo-data-product.png" alt="Protótipo visual do produto de dados, com uma notificação de leitura e um gráfico de páginas lidas por dia">
+          <figcaption>Fig. 1 — Protótipo visual do conceito. O produto final notifica o usuário sobre seu lugar entre os maiores leitores da última hora.</figcaption>
+        </figure>
+
+        <h2 id="olap">OLAP e OLTP</h2>
+        <p>Apache Pinot é um datastore originalmente desenvolvido pelo LinkedIn, que pertence à categoria <strong>OLAP</strong> (Online Analytical Processing). Enquanto os bancos de dados de propósito geral são classificados com base em sua capacidade transacional e consistência na armazenagem de dados, os bancos de dados OLAP se destacam por processar eficientemente grandes quantidades de informações com agregações complexas.</p>
+
+        <p>Algumas características do Apache Pinot o tornam ideal para a aplicação que estamos desenvolvendo: é muito rápido, possui integração fácil com o Kafka (nativo), permite upserts eficientes e fornece uma interface SQL, o que facilita bastante o consumo.</p>
+
+        <h2 id="schema">Configurando o Schema</h2>
+        <p>A instalação e utilização do Pinot é super simples. Então, vamos direto à criação do Schema que vamos utilizar. Aqui definimos quais atributos dos nossos eventos:</p>
+
+        <div class="code-block">
+          <div class="code-block__bar"><span>schema.json</span><button class="code-block__copy" type="button">Copiar</button></div>
+          <pre><code>{
+  <span class="tok-key">"primaryKeyColumns"</span>: [<span class="tok-str">"user_id"</span>, <span class="tok-str">"time_window"</span>],
+  <span class="tok-key">"schemaName"</span>: <span class="tok-str">"user_pages_consumption"</span>,
+  <span class="tok-key">"dimensionFieldSpecs"</span>: [
+    {
+      <span class="tok-key">"name"</span>: <span class="tok-str">"user_id"</span>,
+      <span class="tok-key">"dataType"</span>: <span class="tok-str">"INT"</span>
+    }
+  ],
+  <span class="tok-key">"metricFieldSpecs"</span>: [
+    {
+      <span class="tok-key">"name"</span>: <span class="tok-str">"pages_read"</span>,
+      <span class="tok-key">"dataType"</span>: <span class="tok-str">"LONG"</span>
+    }
+  ],
+  <span class="tok-key">"dateTimeFieldSpecs"</span>: [
+    {
+      <span class="tok-key">"name"</span>: <span class="tok-str">"timestamp"</span>,
+      <span class="tok-key">"dataType"</span>: <span class="tok-str">"LONG"</span>,
+      <span class="tok-key">"format"</span>: <span class="tok-str">"1:MILLISECONDS:EPOCH"</span>,
+      <span class="tok-key">"granularity"</span>: <span class="tok-str">"1:MILLISECONDS"</span>
+    }
+  ]
+}</code></pre>
+        </div>
+
+        <h2 id="realtime">Criando uma Real-time table</h2>
+        <p>As tabelas de tempo real são utilizadas quando o consumo é feito através de stream de dados, como é o nosso caso, já que usaremos um tópico Kafka como fonte de dados. Nesta configuração definimos como conectar com o Kafka, qual tópico e Schema estamos utilizando.</p>
+
+        <p>Além disso, habilitamos o <code>upsertConfig</code>. Essa configuração permitirá que a tabela seja compactada mais eficientemente, reduzindo a quantidade de documentos que serão consultados pelas queries.</p>
+
+        <h2 id="arquitetura">Arquitetura Resumida</h2>
+        <p>Consolidando o que temos até aqui:</p>
+        <ul>
+          <li>2 tópicos em Kafka utilizados para registrar os eventos de consumo;</li>
+          <li>um processo de stream que faz a agregação contando a quantidade de páginas lidas na última hora;</li>
+          <li>uma real-time table no Pinot, que utiliza upsert para compactar os registros de um tópico Kafka.</li>
+        </ul>
+
+        <h2 id="conclusao">Conclusão</h2>
+        <p>A aplicação web que atende o usuário executa queries no Pinot usando um endpoint REST com sintaxe SQL. O resultado é uma experiência de personalização que parece instantânea, mas que depende de uma pipeline inteira de eventos trabalhando em segundo plano.</p>
+      </article>
+
+      <aside class="toc" aria-label="Índice do texto">
+        <p class="toc__label">Neste texto</p>
+        <ol>
+          <li><a href="#olap" aria-current="true">OLAP e OLTP</a></li>
+          <li><a href="#schema">Configurando o Schema</a></li>
+          <li><a href="#realtime">Criando uma Real-time table</a></li>
+          <li><a href="#arquitetura">Arquitetura Resumida</a></li>
+          <li><a href="#conclusao">Conclusão</a></li>
+        </ol>
+      </aside>
+    </div>
+
+    <div class="page">
+      <div class="article-foot">
+        <p>Este trabalho está licenciado com uma Licença <a href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons — Atribuição-NãoComercial 4.0 Internacional</a>. Publicado originalmente em 30 de novembro de 2023.</p>
+      </div>
+
+      <nav class="post-nav" aria-label="Outros textos">
+        <a href="#" class="prev">
+          <span class="label">Anterior</span>
+          <span class="title">Assistente Visual: Integrando LLMs e Dispositivos Móveis</span>
+        </a>
+        <a href="#" class="next">
+          <span class="label">Próximo</span>
+          <span class="title">Criando um jogo interativo “real-time” com Kafka, kSQL e Vert.x</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page site-footer__inner">
+      <p>© 2026 Maradona Morais. Textos sob <a href="#">CC BY-NC 4.0</a>.</p>
+      <nav aria-label="Rodapé">
+        <a href="archive.html">Arquivo</a>
+        <a href="#">Laboratório</a>
+        <a href="#">Sobre</a>
+        <a href="#">RSS</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Static mockup helper: ?theme=dark renders the dark token set.
+    if (new URLSearchParams(location.search).get('theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+</body>
+</html>
