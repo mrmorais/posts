@@ -12,7 +12,7 @@ menu:
     href: /laboratorio/
     current: laboratorio
   - label: Sobre
-    href: /about/
+    href: /sobre/
     current: sobre
   - label: RSS
     href: /rss.xml

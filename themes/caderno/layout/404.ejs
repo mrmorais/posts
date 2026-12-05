@@ -1,0 +1,14 @@
+<main id="main">
+  <div class="page not-found">
+    <p class="eyebrow">Erro 404</p>
+    <h1 class="not-found__title">Esta página não existe.</h1>
+    <p class="archive-intro">O endereço pode ter mudado ou nunca ter existido. Estes caminhos levam de volta ao conteúdo:</p>
+    <nav class="not-found__links" aria-label="Links de recuperação">
+      <a href="<%- url_for('/') %>">Home</a>
+      <a href="<%- url_for('/arquivo/') %>">Arquivo</a>
+      <a href="<%- url_for('/laboratorio/') %>">Laboratório</a>
+      <a href="<%- url_for('/sobre/') %>">Sobre</a>
+      <a href="<%- url_for('/rss.xml') %>">RSS</a>
+    </nav>
+  </div>
+</main>
